@@ -23,9 +23,21 @@ return {
         return ok and parser ~= nil
       end
 
+      -- get_lang() returns the filetype when nothing is registered, so most
+      -- filetypes look like parser names. Only names nvim-treesitter ships
+      -- are installable. An already-installed parser still loads.
+      local installable = {}
+      for _, lang in ipairs(treesitter.get_available()) do
+        installable[lang] = true
+      end
+
       local function ensure_parser(lang)
         if has_parser(lang) then
           return true
+        end
+
+        if not installable[lang] then
+          return false
         end
 
         notify.info("Installing Treesitter parser: " .. lang)
@@ -50,24 +62,11 @@ return {
         ensure_parser(parser)
       end
 
+      -- These filetypes have parsers. runtime ftplugin/help.lua starts
+      -- vimdoc. gitcommit stays on Vim syntax instead of a FileType install.
       local skip_fts = {
-        ["blink-cmp-menu"] = true,
         help = true,
-        qf = true,
         gitcommit = true,
-        fugitive = true,
-        lazy = true,
-        mason = true,
-        noice = true,
-        notify = true,
-        lspinfo = true,
-        snacks_layout_box = true,
-        snacks_notif = true,
-        snacks_picker_input = true,
-        snacks_picker_list = true,
-        -- wiki-ft.vim owns this filetype. There is no tree-sitter parser,
-        -- and starting one sets b:ts_highlight, which blocks syntax/wiki.vim.
-        wiki = true,
       }
 
       vim.api.nvim_create_autocmd("FileType", {
