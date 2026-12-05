@@ -9,6 +9,25 @@ return {
 
   init = function()
     vim.o.equalalways = false
+
+    -- Snacks turns off matchparen and the statuscolumn. Also stop the
+    -- highlighters this config adds on top of a big buffer.
+    vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("traap_bigfile", { clear = true }),
+      pattern = "bigfile",
+      callback = function(ev)
+        pcall(vim.treesitter.stop, ev.buf)
+        if vim.bo[ev.buf].indentexpr:find("nvim-treesitter", 1, true) then
+          vim.bo[ev.buf].indentexpr = ""
+        end
+        vim.b[ev.buf].miniindentscope_disable = true
+        if package.loaded["mini.indentscope"] then
+          vim.api.nvim_buf_call(ev.buf, function()
+            require("mini.indentscope").undraw()
+          end)
+        end
+      end,
+    })
   end,
 
   opts = {

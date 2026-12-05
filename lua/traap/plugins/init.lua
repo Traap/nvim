@@ -55,17 +55,14 @@ if platform.is_nvim() then
     { enabled = true,  event = EVENT, "junegunn/vim-easy-align" },
     { enabled = true,  event = EVENT, "lewis6991/gitsigns.nvim" },
     { enabled = true,  event = EVENT, "nvim-mini/mini.ai",                       config = true, },
-    { enabled = true,  event = EVENT, "nvim-mini/mini.comment",                  config = true, },
-    { enabled = true,  event = EVENT, "nvim-mini/mini.icons",                    config = true, },
+    { enabled = true,  event = EVENT, "nvim-mini/mini.icons", },
     { enabled = true,  event = EVENT, "nvim-mini/mini.pairs",                    config = true, },
     { enabled = true,  event = EVENT, "nvim-mini/mini.surround",                 config = true, },
-    { enabled = true,  event = EVENT, "nvim-tree/nvim-web-devicons" },
     { enabled = true,  event = EVENT, "rafamadriz/friendly-snippets" },
     { enabled = true,  event = EVENT, "saghen/blink.cmp" },
     { enabled = true,  event = EVENT, "ysmb-wtsg/in-and-out.nvim" },
     { enabled = false, event = EVENT, "tpope/vim-repeat" },
     { enabled = true,  event = EVENT, "vim-utils/vim-most-minimal-folds" },
-    { enabled = true,  event = EVENT, "xiyaowong/virtcolumn.nvim" },
 
     { enabled = true,  cmd = "G",     "tpope/vim-fugitive" },
 
@@ -94,7 +91,6 @@ if platform.is_vscode() then
     { enabled = true,  event = EVENT, "ysmb-wtsg/in-and-out.nvim" },
     { enabled = false, event = EVENT, "tpope/vim-repeat" },
     { enabled = true,  event = EVENT, "vim-utils/vim-most-minimal-folds" },
-    { enabled = true,  event = EVENT, "xiyaowong/virtcolumn.nvim" },
 
     { enabled = true,  cmd = "G",     "tpope/vim-fugitive",                      lazy = false, },
 

@@ -5,11 +5,6 @@ return {
   -- event = require("traap.config.events").file,
   event = "VeryLazy",
 
-  init = function()
-    vim.o.timeout = true
-    vim.o.timeoutlen = 300
-  end,
-
   -- plugins.spelling is a table in which-key 3. A boolean used to be enough,
   -- and assigning a new plugins table would drop marks, registers, and presets
   -- before which-key merges its defaults.

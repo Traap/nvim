@@ -71,8 +71,9 @@ return {
         enabled = true,
       },
 
+      -- blink.cmp shows signature help. This would open a second popup.
       signature = {
-        enabled = true,
+        enabled = false,
       },
 
       message = {

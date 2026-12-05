@@ -8,5 +8,8 @@ return {
   "NvChad/nvim-colorizer.lua",
   event = require("traap.config.events").file,
   enabled = true,
+  opts = {
+    filetypes = { "*", "!bigfile" },
+  },
   config = true,
 }
